@@ -13,8 +13,11 @@ for(const edition of ['demo','buyer','online']){
  const root='dist/'+edition+'/'
  const html=fs.readFileSync(root+'index.html','utf8')
  const manifest=JSON.parse(fs.readFileSync(root+'manifest.webmanifest'))
+ const integrity='sha256-'+require('node:crypto').createHash('sha256').update(html).digest('base64')
+ assert.ok(fs.readFileSync(root+'sw.js','utf8').includes(integrity))
  assert.equal(manifest.id,'./?app='+edition)
  assert.ok(html.includes("const EDITION="+JSON.stringify(edition)))
+ if(edition==='buyer')assert.doesNotMatch(html,/Studio retainers|Olive & Co\.|Packaging illustration/)
  assert.ok(html.includes("connect-src 'none'"))
  assert.doesNotMatch(html,/\bfetch\(|WebSocket|XMLHttpRequest|sendBeacon|\/rest\/v1\//)
  assert.ok(!fs.existsSync(root+'auth.js'))
@@ -26,5 +29,5 @@ for(const edition of ['demo','buyer','online']){
  const deployment=JSON.parse(fs.readFileSync(root+'vercel.json'))
  assert.equal(deployment.outputDirectory,'.')
 }
-for(const test of ['workflows','edge','responsive','sites'])run('tests/'+test+'.cjs')
+for(const test of ['buyer','workflows','edge','responsive','sites'])run('tests/'+test+'.cjs')
 console.log('All automated checks passed')

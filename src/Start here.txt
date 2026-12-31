@@ -3,7 +3,7 @@ All-in-One Business Operations Manager & Budget Planner
 
 1. Extract the ZIP and keep the folder somewhere permanent.
 2. Open index.html directly in a browser that runs local HTML files. For offline use, keep the file downloaded. Use the same device, browser profile and file location each time. On phones and tablets, open in a browser that supports local HTML and storage, or use an HTTPS-hosted copy. A file preview may not run the app.
-3. Explore the sample studio or use the workspace menu to switch to Personal. Select Sample data at the top to remove examples and set your name, business and currency. Choose your calendar preference in Settings.
+3. Both workspaces start empty. Open Settings and edit Profile & preferences to set your name, business name, currency and calendar preferences. Use the workspace menu under Clover to switch between Business and Personal.
 4. Choose a month, then use Quick add to record an expense or income. Set a monthly category limit in Budgets. Open Help & guide for the workflow and calculations.
 5. In Settings, export a backup regularly. The JSON file includes both workspaces. Keep it private. Restoring a backup replaces both workspaces. CSV exports are for reviewing a list only.
 

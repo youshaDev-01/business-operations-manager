@@ -12,6 +12,7 @@ run(async (p,url)=>{
  const check=async code=>assert.ok(await p.evaluate(code),code)
  await p.goto(url)
  try{
+ await run.populate(p)
  await check("overview(month).spent===468000 && overview(month).balance===817000")
  await check("validate(db)===undefined")
  for(const k of ['transactions','budgets','bills','savings','debts','clients','projects','invoices','payroll','inventory','tasks','calendar','settings','help','dashboard']){

@@ -12,7 +12,7 @@ const edition={
  },
  start(){
   initialize()
-  if(!previousRaw&&!saveError)commit(()=>{})
+  if(!saveError&&(!previousRaw||edition.upgrade?.()))commit(()=>{})
   else render()
  }
 }

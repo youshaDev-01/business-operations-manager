@@ -7,7 +7,7 @@ All three editions are static, installable web apps. The host serves the applica
 | Release | Build command | Output | Storage |
 | --- | --- | --- | --- |
 | Clover-demo.zip | `npm run build:demo` | `dist/demo` | Sample data and five trial entries in the current tab |
-| Clover-buyer.zip | `npm run build:buyer` | `dist/buyer` | Full features and persistent local storage, no login |
+| Clover-buyer.zip | `npm run build:buyer` | `dist/buyer` | Empty Business and Personal workspaces, full features, local storage and no login |
 | Clover-online.zip | `npm run build:online` | `dist/online` | Full features and persistent local storage with optional device passphrase |
 
 **Online** means hosted on a website. All edits stay on that device. There is no automatic cross-device synchronization. Each edition has its own storage key. The buyer build retains the original `clover-budget-ops-v1` key. Online uses `clover-online-local-v1` and Demo uses `clover-demo-v1` in session storage.

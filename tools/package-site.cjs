@@ -31,7 +31,7 @@ function build(edition,options={}){
  if(!Object.hasOwn(titles,edition))throw Error('Choose demo, buyer or online.')
  const online=edition==='online',demo=edition==='demo'
  const files=assets(edition)
- const parts=['icons','model','dashboard','views','forms','pwa',...(demo?['demo']:online?['local-lock']:[]),'app']
+ const parts=['icons','model','dashboard','views','forms','pwa',edition==='buyer'?'buyer':'samples',...(demo?['demo']:online?['local-lock']:[]),'app']
  const script="\n'use strict';\nconst EDITION="+JSON.stringify(edition)+";\n"+parts.map(p=>read(p+'.js')).join('\n')+'\n'
  new Function(script)
  const policy=[
@@ -46,7 +46,9 @@ function build(edition,options={}){
   .replace('/* app-code */',()=>script).replace('FONT_LICENSE',()=>read('dmsans-license.txt'))
  const hash=crypto.createHash('sha256')
  for(const [name,data] of Object.entries(files))hash.update(name).update(data)
- files['sw.js']=read('sw.js').replace('CACHE_TAG',edition+'-'+hash.digest('hex').slice(0,16))
+ const worker=read('sw.js')
+ files['sw.js']=worker.replace('CACHE_TAG',edition+'-'+hash.update(worker).digest('hex').slice(0,16))
+  .replace('HTML_INTEGRITY','sha256-'+digest(files['index.html']).digest('base64'))
   .replace('STATIC_FILES',JSON.stringify(Object.keys(files).filter(n=>!n.endsWith('.txt'))))
  if(edition==='buyer')files['Start here.txt']=read('Start here.txt')
  const folder=options.output||path.join('dist',edition)

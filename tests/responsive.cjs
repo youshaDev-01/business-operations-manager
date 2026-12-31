@@ -2,6 +2,7 @@ const run=require('./browser.cjs')
 const assert=require('node:assert/strict')
 run(async (p,url)=>{
  await p.goto(url)
+ await run.populate(p)
  for(const width of [320,390,768,980,1280]){
  await p.setViewportSize({width,height:820})
  const result=await p.evaluate(async()=>{

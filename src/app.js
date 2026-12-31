@@ -80,10 +80,12 @@ function spaces(){
  const select=id=>`<button class="spaceoption" data-job="switch" data-k="${id}">${tag(id==='business'?'store':'user')}<span class="itemname">${esc(db[id].name)}<small>${id==='business'?'Business':'Personal'} workspace</small></span>${db.active===id?icon('check'):''}</button>`
  show('Switch workspace',select('business')+select('personal')+`<p>Each workspace has its own records and budget. Profile and currency are shared.</p><div class="actions">${btn('preferences','Edit profile','edit')}${hasDemo()?btn('removeDemo','Remove sample data','trash','','btn danger'):''}</div>`)
 }
+function samplesInUse(space){
+ const sampleIds=new Set(tables.flatMap(k=>space[k].filter(r=>r.sample).map(r=>r.id)))
+ return tables.some(k=>space[k].some(r=>!r.sample&&[r.client,r.account,r.project].some(x=>sampleIds.has(x))))
+}
 function removeDemo(){
- const sampleIds=new Set(tables.flatMap(k=>w[k].filter(r=>r.sample).map(r=>r.id)))
- const linked=tables.some(k=>w[k].some(r=>!r.sample&&[r.client,r.account,r.project].some(x=>sampleIds.has(x))))
- if(linked)return show('Sample records in use','<p>Some of your own records use a sample client, project, savings goal or debt. Reassign those links before removing sample data.</p>'+btn('close','Got it'))
+ if(samplesInUse(w))return show('Sample records in use','<p>Some of your own records use a sample client, project, savings goal or debt. Reassign those links before removing sample data.</p>'+btn('close','Got it'))
  form('Set up your workspace',`<p class="full">Remove sample data from ${esc(w.name)}, including edits to the examples. Records you created will stay.</p>`+
  input('owner','Your name',db.name==='Olivia Morgan'?'':db.name,'text','placeholder="Your name"',true)+
  input('studio','Business name',w.name==='Willow Studio'?'':w.name,'text','placeholder="My business"')+
@@ -201,6 +203,8 @@ function confirmRestore(data,filename){
   confirmAction('Restore backup?','Replace both workspaces and settings with '+filename+'? Export a backup of your current data first if you need to keep it.'+protection,'Restore backup',async()=>{
    if(JSON.stringify(data).length>4900000)return 'This backup is too large for browser storage.'
    try{
+    // A deliberate restore must keep all imported records, including examples.
+    if(EDITION==='buyer')data.buyerSetup=true
     await edition.persist(JSON.stringify(data))
     readFailed=false;db=data;w=db[db.active];saveError='';month=now;go('dashboard');toast('Backup restored')
    }catch{return 'Storage unavailable. Your existing records are unchanged.'}

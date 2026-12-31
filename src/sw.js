@@ -3,9 +3,14 @@ const prefix='clover-'+self.registration.scope+'-'
 const version=prefix+'CACHE_TAG'
 const staticPaths=STATIC_FILES.map(name=>new URL(name,self.registration.scope).href)
 const home=new URL('index.html',self.registration.scope).href
+const homeIntegrity='HTML_INTEGRITY'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
- await cache.addAll(staticPaths.map(path=>new Request(path,{cache:'reload'})))
+ // A CDN can switch sw.js and index.html at different times. Never pin a
+ // previous page under a new cache version during that window.
+ await cache.addAll(staticPaths.map(path=>new Request(path,{
+  cache:'reload',integrity:path===home?homeIntegrity:''
+ })))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
