@@ -1,0 +1,56 @@
+// Compact line icons use a common 24-unit grid.
+const shapes={
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+ list:'M9 6H21M9 12H21M9 18H21M3 6H4M3 12H4M3 18H4',
+ task:'M20.5 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h10M8 11l4 4L21 5',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.1m4 0h.1M16 14h.1M8 17h.1m4 0h.1"/>',
+ swap:'M3 7h17l-4-4M21 17H4l4 4',
+ pie:'M20.8 13.8A9 9 0 1 1 10.2 3.2V14h10.6ZM14 2v8h8a9 9 0 0 0-8-8Z',
+ bill:'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2ZM9 9h6M9 13h4',
+ pig:'M5 10a8 8 0 0 1 8-4q2-3 6-3l-1 5 2 3h2v5l-3 1-1 4h-3l-1-2H9l-1 2H5v-4a7 7 0 0 1 0-7ZM4 12q-3 0-3-3M10 9h3M16.5 12h.1',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h3"/>',
+ clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.5Q22 15 22 20"/>',
+ folder:'M2.5 7a3 3 0 0 1 3-3H10l2.5 3h6a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3Z',
+ invoice:'M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM14 3v6h5M9 13h6M9 17h4',
+ payroll:'M2 5h20v14H2ZM9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0M2 9q4 0 4-4M18 19q0-4 4-4',
+ box:'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+ settings:'<path d="M9.4 4.5 10 2h4l.6 2.5 2.3 1.3 2.5-.6 2 3.5-1.8 1.9v2.8l1.8 1.9-2 3.5-2.5-.6-2.3 1.3L14 22h-4l-.6-2.5-2.3-1.3-2.5.6-2-3.5 1.8-1.9v-2.8L2.6 8.7l2-3.5 2.5.6Z"/><circle cx="12" cy="12" r="3.5"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14M12 17h.01"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/>',
+ store:'M4 11v9h16v-9M3 8l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9 20v-5h6v5',
+ user:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ bell:'M6 10a6 6 0 1 1 12 0c0 5 3 5 3 7H3c0-2 3-2 3-7ZM10 20a2.3 2.3 0 0 0 4 0M12 4V2',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/>',
+ cloud:'M6 18a5 5 0 0 1-1-9.9A7 7 0 0 1 18.6 10 4 4 0 0 1 18 18M8 15l3 3 5-6',
+ moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ down:'m6 9 6 6 6-6',select:'m8 8 4-4 4 4m-8 8 4 4 4-4',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',arrow:'M4 12h15m-6-6 6 6-6 6',
+ plus:'M12 4v16M4 12h16', x:'M6 6l12 12M18 6 6 18',check:'m4 12 5 5L20 6',menu:'M3 6h18M3 12h18M3 18h18',
+ wallet:'M20 8H6a2 2 0 0 1-.5-4L17 2v6M4 6v12a2 2 0 0 0 2 2h14V8M21 12h-5a2 2 0 0 0 0 4h5Z',
+ income:'M18 6 6 18M6 7v11h11',expense:'M6 18 18 6M7 6h11v11',
+ uptrend:'M3 17l7-7 4 4 7-8M15 6h6v6',downtrend:'M3 7l7 7 4-4 7 8M15 18h6v-6',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 12l2.5 2.5 5-5',
+ repeat:'M4 11V9a3 3 0 0 1 3-3h13l-3-3m3 10v2a3 3 0 0 1-3 3H4l3 3',
+ bag:'M5 7h14l2 14H3ZM9 9V6a3 3 0 0 1 6 0v3',
+ laptop:'M4 16V5h16v11M2 16h20l-2 3H4Z',
+ home:'M3 10l9-7 9 7v10h-6v-6H9v6H3Z',
+ tools:'M2 10l14-6v16L2 14ZM6 16l2 5h3l-2-5M20 8q4 4 0 8',
+ bolt:'M14 2 4 14h7l-1 8 10-12h-7Z',
+ coffee:'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10h2a3 3 0 0 1 0 6h-2M7 3v2m4-2v2m4-2v2',
+ edit:'m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM14 6l4 4',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ download:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',
+ upload:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ play:'M7 4l13 8-13 8Z',stop:'M5 5h14v14H5Z',board:'M3 4h18v16H3ZM9 4v16m6-16v16',
+ leaf:'M20 3C17 6 4 2 4 13a7 7 0 0 0 7 7C21 20 22 9 20 3ZM3 21l12-12',
+ more:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g>'
+}
+function icon(name,size=19){
+ const p=shapes[name]||shapes.grid
+ return `<svg class="ico" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p[0]==='<'?p:'<path d="'+p+'"/>'}</svg>`
+}
+const logo=`<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">${[0,90,180,270].map(n=>`<path transform="rotate(${n} 20 20)" fill="currentColor" d="M18.9 19C13 19 1 19 1 11.7c0-3.4 2.9-5.8 6-5.4C7.5 3 10 .7 13 1c6.8.6 6.1 11.8 5.9 18Z"/>`).join('')}</svg>`
+const sunrise=`<svg class="sunrise" width="37" height="37" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path fill="#F1C881" d="M10 28a12 12 0 0 1 24 0"/><g stroke="#B37832" stroke-width="1.8" stroke-linecap="round"><path d="M10 28a12 12 0 0 1 24 0M3 28h38m-32 5h26m-20 5h14M22 4v7m-10-4 3 6M4 14l5 4m-7 3 4 1m26-15-3 6m11 1-5 4m7 3-4 1"/></g></svg>`

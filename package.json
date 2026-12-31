@@ -1,0 +1,20 @@
+{
+  "name": "clover-budget-planner",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs all",
+    "build:demo": "node build.cjs demo",
+    "build:buyer": "node build.cjs buyer",
+    "build:online": "node build.cjs online",
+    "build:vercel": "node build.cjs vercel",
+    "test": "node tests/run.cjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "playwright": "1.66.1"
+  }
+}

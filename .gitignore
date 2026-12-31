@@ -1,0 +1,12 @@
+node_modules/
+.tools/
+dist/
+release/
+LOCAL-DEVELOPMENT.md
+.vercel/
+.env*
+!.env.example
+*.zip
+tests/*.png
+test-results/
+All-in-One Business Operations Manager/

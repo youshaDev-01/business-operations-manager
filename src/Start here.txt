@@ -1,0 +1,16 @@
+CLOVER
+All-in-One Business Operations Manager & Budget Planner
+
+1. Extract the ZIP and keep the folder somewhere permanent.
+2. Open index.html directly in a browser that runs local HTML files. For offline use, keep the file downloaded. Use the same device, browser profile and file location each time. On phones and tablets, open in a browser that supports local HTML and storage, or use an HTTPS-hosted copy. A file preview may not run the app.
+3. Explore the sample studio or use the workspace menu to switch to Personal. Select Sample data at the top to remove examples and set your name, business and currency. Choose your calendar preference in Settings.
+4. Choose a month, then use Quick add to record an expense or income. Set a monthly category limit in Budgets. Open Help & guide for the workflow and calculations.
+5. In Settings, export a backup regularly. The JSON file includes both workspaces. Keep it private. Restoring a backup replaces both workspaces. CSV exports are for reviewing a list only.
+
+Clover stores data locally in your browser when storage is available. No account or subscription is required. Data is not synced between browsers or devices. Browser cleanup, private browsing, moving files or changing profiles may remove access to records. If a storage warning appears, export a backup before leaving.
+
+To install, open your hosted HTTPS link, then choose Install app from the profile menu or Settings. On iPhone or iPad, use Safari’s Share menu and Add to Home Screen. On Mac, use Safari’s File menu and Add to Dock. For hosting, upload the full buyer folder, including all icons, manifest.webmanifest and sw.js. After the initial online visit and successful service worker installation, the browser can reopen the cached planner offline. Clearing site storage also clears cached data.
+
+Use printable invoices with your browser’s Print or Save as PDF command. Payroll is a manual payment log. The planner does not process money, calculate taxes or connect to a bank. Safe to spend is a monthly estimate based on the records you enter. Check it against your actual available funds.
+
+DM Sans is embedded under the SIL Open Font License included in index.html.
